@@ -1,0 +1,592 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   1. REGULAR CSS VARIABLE DEFINITIONS (ACCELERATED DESIGN TOKENS)
+   ========================================================================== */
+:root,
+[data-theme="light"] {
+  --bg-color: #dce1eaa0;
+  --surface-color: #eaeeedd2;
+  --surface-secondary-color: #f0f3f8;
+  --surface-gradient: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+  --border-color: #e4e8ef;
+  --border-focus: #2563eb;
+  --text-color: #0d1b2a;
+  --muted-color: #5b6b7f;
+  --primary-color: #132868;
+  --primary-hover-color: #16307a;
+  --accent-color: #2563eb;
+  --success-color: #128a5a;
+  --danger-color: #dc2626;
+  --warning-color: #b8ab1f;
+  --radius-size: 8px;
+  --shadow-style: 0 4px 15px rgba(15, 30, 60, 0.05);
+}
+
+[data-theme="dark"] {
+  --bg-color: #001f3e;
+  --surface-color: #08122b;
+  --surface-secondary-color: #011120;
+  --surface-gradient: linear-gradient(145deg, #162c5f 0%, #0a0e18 100%);
+  --border-color: #222d44;
+  --border-focus: #3b82f6;
+  --text-color: #f3f4f6;
+  --muted-color: #9ca3af;
+  --primary-color: #2563eb;
+  --primary-hover-color: #3b82f6;
+  --accent-color: #60a5fa;
+  --success-color: #10b981;
+  --danger-color: #ef4444;
+  --warning-color: #f59e0b;
+  --shadow-style: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   2. TAILWIND V4 THEME CONFIGURATION
+   ========================================================================== */
+@theme {
+  --color-bg: var(--bg-color);
+  --color-surface: var(--surface-color);
+  --color-surface-secondary: var(--surface-secondary-color);
+  --color-main: var(--text-color);
+  --color-muted: var(--muted-color);
+  --color-accent: var(--accent-color);
+  --color-success: var(--success-color);
+  --color-danger: var(--danger-color);
+  --color-warning: var(--warning-color);
+  --color-primary: var(--primary-color);
+  --color-primary-hover: var(--primary-hover-color);
+  --radius-custom: var(--radius-size);
+}
+
+/* ==========================================================================
+   3. GPU ACCELERATION & BASE STRUCTURAL ELEMENT OVERRIDES
+   ========================================================================== */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  will-change: background-color, color;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  content-visibility: auto;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted-color);
+}
+
+p,
+small {
+  color: var(--muted-color);
+}
+
+/* ==========================================================================
+   4. DESIGN SYSTEM COMPONENTS & PERFORMANCE TUNING
+   ========================================================================== */
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card {
+  background: var(--surface-gradient);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-size);
+  box-shadow: var(--shadow-style);
+  padding: 20px;
+  margin-bottom: 20px;
+  contain: content;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.25);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .card:hover {
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text-color);
+}
+
+/* --- Interactive Elements with Fast Action Transitions --- */
+.input,
+.textarea,
+.select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--surface-secondary-color);
+  color: var(--text-color);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  background: var(--surface-color);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.dropzone {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-size);
+  padding: 40px;
+  text-align: center;
+  transition: all .15s ease;
+  background: var(--surface-gradient);
+  cursor: pointer;
+}
+
+.dropzone:hover {
+  border-color: var(--accent-color);
+  transform: scale(1.005);
+}
+
+.dropzone.active {
+  border-color: var(--primary-color);
+  background: rgba(37, 99, 235, 0.05);
+}
+
+/* --- Premium Hover Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  will-change: transform, box-shadow;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover-color) 100%);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--surface-secondary-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-focus);
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: var(--danger-color);
+  color: #fff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-warning {
+  background: var(--warning-color);
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* --- Data Tables --- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.table th {
+  background: var(--surface-secondary-color);
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.table tr {
+  transition: background-color 0.15s ease;
+}
+
+.table tr:hover td {
+  background: rgba(37, 99, 235, 0.04);
+}
+
+/* --- Badges & Utility Chips --- */
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge-sent,
+.badge-completed {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+
+.badge-failed,
+.badge-failed-status {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.badge-idle,
+.badge-cancelled {
+  background: rgba(156, 163, 175, 0.15);
+  color: var(--muted-color);
+}
+
+.badge-running {
+  background: rgba(37, 99, 235, 0.15);
+  color: var(--accent-color);
+}
+
+.badge-paused {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.variable-chip {
+  display: inline-block;
+  margin: 2px;
+  padding: 3px 10px;
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--accent-color);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+  font-family: 'Fira Code', monospace;
+  transition: all 0.15s ease;
+}
+
+.variable-chip:hover {
+  background: var(--primary-color);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* --- Progress Tracking Controls --- */
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--border-color);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  transition: width .2s ease;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tab {
+  padding: 8px 14px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--muted-color);
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.tab:hover {
+  color: var(--text-color);
+}
+
+.tab.active {
+  color: var(--accent-color);
+  border-bottom-color: var(--primary-color);
+}
+
+/* --- System Stats Panels --- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--surface-gradient);
+  border: 1px solid var(--border-color);
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.stat:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-color);
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--muted-color);
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- Global Toast Notifications --- */
+.notification {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 14px 18px;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--primary-color);
+  border-radius: 8px;
+  box-shadow: var(--shadow-style);
+  min-width: 280px;
+  z-index: 1000;
+  animation: slideIn .2s cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--text-color);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(30px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   5. THIRD-PARTY RICH TEXT CANVAS ISOLATION (QUILL CONTROLLERS)
+   ========================================================================== */
+.quill-wrap .ql-toolbar.ql-snow {
+  background: var(--surface-secondary-color) !important;
+  border-color: var(--border-color) !important;
+  border-top-left-radius: var(--radius-size);
+  border-top-right-radius: var(--radius-size);
+  padding: 8px !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.quill-wrap .ql-container.ql-snow {
+  border-color: var(--border-color) !important;
+  background: var(--surface-color) !important;
+  border-bottom-left-radius: var(--radius-size);
+  border-bottom-right-radius: var(--radius-size);
+  min-height: 180px;
+  color: var(--text-color) !important;
+}
+
+.quill-wrap .ql-editor {
+  min-height: 180px;
+}
+
+/* Base Theme SVG and Picker Defaults */
+.quill-wrap .ql-snow .ql-stroke {
+  stroke: var(--text-color) !important;
+  transition: stroke 0.15s ease;
+}
+
+.quill-wrap .ql-snow .ql-fill {
+  fill: var(--text-color) !important;
+  transition: fill 0.15s ease;
+}
+
+.quill-wrap .ql-snow .ql-picker {
+  color: var(--text-color) !important;
+  transition: color 0.15s ease;
+}
+
+.quill-wrap .ql-snow .ql-picker-options {
+  background-color: var(--surface-secondary-color) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* ─── 1. OPTIMIZED BASE BUTTON STYLING (PERFORMANCE SAFE) ─── */
+.quill-wrap .ql-toolbar.ql-snow button,
+.quill-wrap .ql-toolbar.ql-snow .ql-picker-label {
+  border-radius: 6px !important;
+  border: 1px solid transparent !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease !important;
+}
+
+/* ─── 2. FAST HOVER EFFECT (NO TRANSFORM LAYOUT LAG) ─── */
+.quill-wrap .ql-toolbar.ql-snow button:hover,
+.quill-wrap .ql-toolbar.ql-snow .ql-picker-label:hover {
+  background-color: rgba(37, 99, 235, 0.12) !important;
+  border-color: rgba(37, 99, 235, 0.25) !important;
+}
+
+.quill-wrap .ql-toolbar.ql-snow button:hover .ql-stroke,
+.quill-wrap .ql-toolbar.ql-snow .ql-picker-label:hover .ql-stroke {
+  stroke: var(--accent-color) !important;
+}
+
+.quill-wrap .ql-toolbar.ql-snow button:hover .ql-fill,
+.quill-wrap .ql-toolbar.ql-snow .ql-picker-label:hover .ql-fill {
+  fill: var(--accent-color) !important;
+}
+
+.quill-wrap .ql-toolbar.ql-snow .ql-picker-label:hover {
+  color: var(--accent-color) !important;
+}
+
+/* ─── 3. ACTIVE / HIGHLIGHT EFFECT (TURNS ALL CONTENT & ALIGNMENTS PURE WHITE) ─── */
+.quill-wrap .ql-toolbar.ql-snow button.ql-active,
+.quill-wrap .ql-toolbar.ql-snow .ql-picker-label.ql-active,
+.quill-wrap .ql-toolbar.ql-snow .ql-picker-item.ql-selected {
+  background-color: var(--primary-color) !important;
+  border-color: var(--border-focus) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3) !important;
+}
+
+/* Force pure white on all active SVGs (strokes, fills, & alignment lines) */
+.quill-wrap .ql-toolbar.ql-snow button.ql-active .ql-stroke,
+.quill-wrap .ql-toolbar.ql-snow .ql-picker-label.ql-active .ql-stroke,
+.quill-wrap .ql-toolbar.ql-snow .ql-picker-item.ql-selected .ql-stroke {
+  stroke: #ffffff !important;
+}
+
+.quill-wrap .ql-toolbar.ql-snow button.ql-active .ql-fill,
+.quill-wrap .ql-toolbar.ql-snow .ql-picker-label.ql-active .ql-fill,
+.quill-wrap .ql-toolbar.ql-snow .ql-picker-item.ql-selected .ql-fill {
+  fill: #ffffff !important;
+}
+
+/* Target alignment dropdown label & text when active/selected */
+.quill-wrap .ql-toolbar.ql-snow .ql-picker.ql-align .ql-picker-label.ql-active,
+.quill-wrap .ql-toolbar.ql-snow .ql-picker.ql-align .ql-picker-item.ql-selected {
+  color: #ffffff !important;
+}
+
+/* Dropdown expanded state styling */
+.quill-wrap .ql-toolbar.ql-snow .ql-picker.ql-expanded .ql-picker-label {
+  background-color: var(--surface-color) !important;
+  border-color: var(--border-focus) !important;
+  color: var(--accent-color) !important;
+}
